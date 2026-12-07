@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07T17:02:47.485Z",
- "seconds": 497,
+ "updated": "2026-12-07T17:19:02.655Z",
+ "seconds": 1290,
  "sets": [
   "me06",
   "30th-c",
@@ -65,10 +65,10 @@
   "  TCGplayer ref-xy7: 1 Karten ohne Zuordnung, z. B. 75a Hex Maniac",
   "  TCGplayer ref-xy6: 2 Karten ohne Zuordnung, z. B. 77a Shaymin EX | 92a Trainers' Mail",
   "XY trainer Kit (Latios) (tk-xy-latio): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22XY%20trainer%20Kit%20(Latios)%22: HTTP 500",
+  "  pokemontcg.io: kein Set \"XY trainer Kit (Latios)\" gefunden",
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Latios) (2015-04-29)",
   "XY trainer Kit (Latias) (tk-xy-latia): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22XY%20trainer%20Kit%20(Latias)%22: HTTP 500",
+  "  pokemontcg.io: kein Set \"XY trainer Kit (Latias)\" gefunden",
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Latias) (2015-04-29)",
   "  TCGplayer ref-xy4: 2 Karten ohne Zuordnung, z. B. 24a M Manectric EX | 65a Aegislash EX",
   "XY trainer Kit (Bisharp) (tk-xy-b): keine Preise bei TCGdex – versuche pokemontcg.io",
