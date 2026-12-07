@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 120
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -58,5 +58,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      # GitHub findet die eben hochgeladene Seite manchmal nicht sofort ("No artifacts named github-pages"):
+      # dann nach einer halben Minute ein zweiter Versuch
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Kurz warten und erneut veröffentlichen
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
