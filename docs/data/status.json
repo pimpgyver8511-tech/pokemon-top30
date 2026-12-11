@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10T20:56:17.469Z",
- "seconds": 635,
+ "updated": "2026-12-11T22:03:13.161Z",
+ "seconds": 1041,
  "sets": [
   "me06",
   "30th-c",
@@ -72,7 +72,7 @@
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Latias) (2015-04-29)",
   "  TCGplayer ref-xy4: 2 Karten ohne Zuordnung, z. B. 24a M Manectric EX | 65a Aegislash EX",
   "XY trainer Kit (Bisharp) (tk-xy-b): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22XY%20trainer%20Kit%20(Bisharp)%22: HTTP 502",
+  "  pokemontcg.io: kein Set \"XY trainer Kit (Bisharp)\" gefunden",
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Bisharp) (2014-11-01)",
   "XY trainer Kit (Wigglytuff) (tk-xy-w): keine Preise bei TCGdex – versuche pokemontcg.io",
   "  pokemontcg.io: kein Set \"XY trainer Kit (Wigglytuff)\" gefunden",
@@ -80,7 +80,7 @@
   "  TCGplayer ref-xy3: 1 Karten ohne Zuordnung, z. B. 55a M Lucario EX",
   "  TCGplayer: keine passende Gruppe für Flammenmeer (2014-05-07)",
   "XY trainer Kit (Noivern) (tk-xy-n): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22XY%20trainer%20Kit%20(Noivern)%22: HTTP 500",
+  "  pokemontcg.io: kein Set \"XY trainer Kit (Noivern)\" gefunden",
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Noivern) (2014-03-12)",
   "XY trainer Kit (Sylveon) (tk-xy-sy): keine Preise bei TCGdex – versuche pokemontcg.io",
   "  pokemontcg.io: kein Set \"XY trainer Kit (Sylveon)\" gefunden",
@@ -97,9 +97,10 @@
   "Nintendo Black Star Promos (np): keine Preise bei TCGdex – versuche pokemontcg.io",
   "  TCGplayer ref-ecard3: 14 Karten ohne Zuordnung, z. B. 129 Miracle Sphere α | 130 Miracle Sphere β | 131 Miracle Sphere γ | 133 Mystery Plate α | 134 Mystery Plate β | 135 Mystery Plate γ | H01 Alakazam | H02 Arcanine",
   "Gym Challenge (gym2): keine Preise bei TCGdex – versuche pokemontcg.io",
+  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/cards?q=set.id%3Agym2&page=1&pageSize=250&select=id,number,cardmarket,images: HTTP 500",
   "Gym Heroes (gym1): keine Preise bei TCGdex – versuche pokemontcg.io",
   "Miscellaneous Promos (miscp): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22Miscellaneous%20Promos%22: HTTP 502",
+  "  pokemontcg.io: kein Set \"Miscellaneous Promos\" gefunden",
   "  TCGplayer: keine passende Gruppe für Miscellaneous Promos (1996-01-01)"
  ]
 }
