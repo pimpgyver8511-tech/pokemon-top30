@@ -117,6 +117,11 @@ Zuletzt aktualisiert: 10.11.2026 (abends)
 
 - Preis-Lauf vom 07.12. als „failure“ gemeldet: Preise geholt, geprüft und gespeichert, aber `deploy-pages` fand das eben hochgeladene Artefakt nicht („No artifacts named github-pages were found“, GitHub-Aussetzer). Live blieben die Preise vom Vortag. Jetzt in `update.yml` und `deploy.yml`: erster Versuch mit `continue-on-error`, bei Fehler 30 s warten und zweiter Versuch (`deploy2`).
 
+## Sammlung nach Set filtern (19.12.2026)
+
+- Auswahlliste unter der Suche („Alle Sets“ bzw. ein Set mit Wert) und Übersicht „Wert je Set“ (nach Wert sortiert, Anzahl Karten, Gewinn bei Kaufpreisen, Balken; 8 sichtbar, Rest aufklappbar; antippen = filtern, nochmal = aufheben). Gewählt: nur einzelne Sets (keine Serien); „30 Jahre“ und „30 Jahre: Klassische Sammlung“ sind getrennte Sets. Sealed-Produkte zählen zu ihrem Set (`sealed-sv03.5` → 151). Asiatische Sets mit Kürzel (z. B. „(JP)“).
+- Der Filter wirkt auf alles: Gesamtwert, Gewinn/Verlust, Wertverlauf (aus den täglichen Kartenpreisen dieses Sets), Ranking, Beste Performer, Liste. Tages-Snapshot nur ohne Filter. Filter gilt bis zum Neuladen (`colSetSel`).
+
 ## Offen
 
 1. Optional: Seite in Chrome als App installieren und das Teilen-Menü ausprobieren

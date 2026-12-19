@@ -68,3 +68,40 @@ test("Archiv wird seitenweise gezeigt", async ({ page }) => {
   await expect(page.locator("#arch-list .arch-item")).toHaveCount(80);
   expect(errors).toEqual([]);
 });
+
+test("Sammlung nach Set filtern, Übersicht „Wert je Set“", async ({ page }) => {
+  const errors = watchErrors(page);
+  await openApp(page, "#suche");
+  await waitAllData(page);
+  // 30 Jahre (2 Karten), Klassische Sammlung (1), 151 (1 Karte + 1 Display, das zu 151 zählt)
+  await page.evaluate(async () => {
+    const pick = (i) => quickData.cards.find((c) => c.i === i);
+    const display = quickData.cards.find((c) => c.x === "sealed" && quickData.sets[c.s].id === "sealed-sv03.5" && c.a30);
+    const list = [[pick("30th-R"), 1], [pick("30th-B"), 2], [pick("30th-c-029"), 1], [pick("sv03.5-199"), 1], [display, 1]];
+    let id = 1700000000000;
+    for (const [c, qty] of list) await colPut({ id: id++, at: "2026-10-01T10:00:00.000Z", card: archCardInfo(c), qty, buy: null, grade: "", thumb: null, archId: null, rec: null });
+  });
+  await page.click("#view-collection");
+  await expect(page.locator(".col-item").first()).toBeVisible();
+  // Übersicht: drei Sets, nach Wert sortiert; das Display zählt zu 151
+  const rows = page.locator("#col-sets li");
+  await expect(rows).toHaveCount(3);
+  await expect(rows.first()).toContainText("30 Jahre");
+  await expect(page.locator("#col-sets li", { hasText: "151" })).toContainText("2 Karten");
+  // Filtern per Auswahlliste: nur 30 Jahre (ohne Klassische Sammlung)
+  const expected = await page.evaluate(async () => fmtPrice((await colAll()).filter((e) => e.card.i === "30th-R" || e.card.i === "30th-B").reduce((s, e) => s + colVal(e) * e.qty, 0)));
+  await page.selectOption("#col-set", "30th");
+  await expect(page.locator("#col-total")).toContainText("Wert: 30 Jahre");
+  await expect(page.locator("#col-total")).toContainText(expected);
+  await expect(page.locator(".col-item")).toHaveCount(2);
+  await expect(page.locator("#col-rank li")).toHaveCount(2);
+  await expect(page.locator("#col-meta")).toContainText("2 von 5 Einträgen");
+  // Antippen in der Übersicht wechselt das Set, nochmal antippen hebt den Filter auf
+  await page.locator("#col-sets li", { hasText: "151" }).click();
+  await expect(page.locator(".col-item")).toHaveCount(2);
+  await expect(page.locator("#col-set")).toHaveValue("sv03.5");
+  await page.locator("#col-sets li", { hasText: "151" }).click();
+  await expect(page.locator(".col-item")).toHaveCount(5);
+  await expect(page.locator("#col-total")).toContainText("Wert der Sammlung");
+  expect(errors).toEqual([]);
+});

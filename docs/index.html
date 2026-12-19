@@ -316,6 +316,14 @@ b.up { color: var(--up); } b.down { color: var(--down); } b.flat { color: var(--
 .col-top { display: grid; gap: 4px; margin-bottom: 10px; }
 #collection > * { min-width: 0; }
 .col-rank { margin: 0 0 8px; padding: 0; list-style: none; display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
+.col-set { font: inherit; font-size: .95rem; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }
+.col-sets { margin: 0 0 8px; padding: 0; list-style: none; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.col-sets li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 4px 6px 7px; margin: 0 -6px; border-radius: 6px; cursor: pointer; }
+.col-sets li:hover, .col-sets li:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); outline: none; }
+.col-sets li[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.col-sets-n { min-width: 0; overflow-wrap: anywhere; }
+.col-sets-n small { display: block; color: var(--muted); font-size: .78rem; }
+.col-sets-bar { position: absolute; left: 6px; bottom: 2px; height: 3px; border-radius: 2px; background: var(--accent); opacity: .45; max-width: calc(100% - 12px); }
 .col-rank li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 6px; align-items: baseline; }
 .col-rank li[data-col-show] { cursor: pointer; border-radius: 6px; padding: 2px 4px; margin: 0 -4px; }
 .col-rank li[data-col-show]:hover, .col-rank li[data-col-show]:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); outline: none; }
@@ -521,8 +529,10 @@ html { scroll-behavior: smooth; }
       <div class="set-head"><h2>Meine Sammlung</h2><span class="set-meta" id="col-meta"></span></div>
       <input id="col-search" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
         placeholder="Sammlung durchsuchen, z. B. Glurak japanisch" aria-label="Sammlung durchsuchen" hidden>
+      <select id="col-set" class="col-set" aria-label="Nach Set filtern" hidden></select>
       <div id="col-total" class="arch-total" hidden></div>
       <div id="col-chart" class="col-chart" hidden></div>
+      <div id="col-sets" class="col-chart" hidden></div>
       <div id="col-rank" class="col-chart" hidden></div>
       <div id="col-perf" class="col-chart" hidden></div>
       <p class="quick-hint">Karten im Archiv oder in der Schnellsuche mit „+ Sammlung“ hinzufügen. Der Wert richtet sich nach Cardmarket (Ø 30 Tage) und wird jeden Morgen neu berechnet. Gespeichert nur auf diesem Gerät, deshalb ab und zu eine Sicherung speichern (enthält auch das Archiv).</p>
@@ -2828,6 +2838,61 @@ function perfCell(k, label, f, top) {
     <span>${top ? "★ " : ""}${label}${f.full ? "" : `<i> seit ${fmtDay(f.since)}</i>`}</span><b class="${cls}">${sign}${Math.abs(f.p).toFixed(1).replace(".", ",")} %</b></div>`;
 }
 
+// ---------- Set-Filter und "Wert je Set" ----------
+let colSetSel = "";      // gewähltes Set (Set-Kennung), leer = alle
+let colSetsAll = false;  // Übersicht ganz aufgeklappt
+let colSetIdx = null, colSetIdxN = -1;
+const colSetById = (id) => {
+  if (!colSetIdx || colSetIdxN !== quickData.sets.length) { colSetIdx = new Map(quickData.sets.map((st) => [st.id, st])); colSetIdxN = quickData.sets.length; }
+  return colSetIdx.get(id) ?? null;
+};
+// Set einer Sammlungskarte: Sealed-Produkte zählen zu ihrem Set ("151 · Sealed" -> 151)
+function colSetOf(e) {
+  const cur = archCurrent(e.card);
+  let st = cur && quickData ? quickData.sets[cur.s] : null;
+  if (st && /^sealed-/.test(st.id)) st = colSetById(st.id.slice(7)) ?? st;
+  if (!st) return { key: `name:${e.card?.set ?? ""}`, label: e.card?.set || "Unbekanntes Set", date: "" };
+  const name = String(st.name ?? st.id).replace(/\s*·\s*Sealed$/, "");
+  return { key: st.id, label: st.L ? `${name} (${BADGE[st.L] ?? st.L})` : name, date: st.date ?? "" };
+}
+// Werte je Set für die Übersicht und die Auswahlliste
+function colSetStats(entries) {
+  const m = new Map();
+  for (const e of entries) {
+    const st = colSetOf(e), q = e.qty || 1, v = colVal(e);
+    const g = m.get(st.key) ?? m.set(st.key, { ...st, value: 0, pieces: 0, paid: 0, paidNow: 0, paidCount: 0 }).get(st.key);
+    g.pieces += q;
+    if (v != null) g.value += v * q;
+    if (e.buy != null && v != null) { g.paid += e.buy * q; g.paidNow += v * q; g.paidCount++; }
+  }
+  return [...m.values()].sort((a, b) => b.value - a.value || b.pieces - a.pieces);
+}
+function colSetsRender(stats) {
+  const box = document.getElementById("col-sets");
+  box.hidden = stats.length < 2;
+  if (box.hidden) { box.innerHTML = ""; return; }
+  const max = stats[0].value || 1;
+  const N = colSetsAll ? stats.length : 8;
+  box.innerHTML = `<h3>Wert je Set <small>Ø 30 Tage bzw. eigener Wert · antippen zum Filtern</small></h3>
+    <ol class="col-sets">${stats.slice(0, N).map((g) => {
+      const diff = g.paidNow - g.paid;
+      return `<li data-col-set="${esc(g.key)}" role="button" tabindex="0" aria-pressed="${g.key === colSetSel}">
+        <span class="col-sets-n">${esc(g.label)}<small>${g.pieces} Karte${g.pieces === 1 ? "" : "n"}${g.paidCount ? ` · ${diff >= 0 ? "+" : "−"}${fmtPrice(Math.abs(diff))}` : ""}</small></span>
+        <b>${fmtPrice(g.value)}</b>
+        <span class="col-sets-bar" style="width:${Math.max(2, Math.round((g.value / max) * 100))}%"></span></li>`;
+    }).join("")}</ol>
+    ${stats.length > 8 ? `<button type="button" class="arch-btn" data-col-sets-all>${colSetsAll ? "Weniger anzeigen" : `Alle ${stats.length} Sets anzeigen`}</button>` : ""}
+    ${colSetSel ? '<button type="button" class="arch-btn" data-col-set="">Filter aufheben</button>' : ""}`;
+}
+function colSetSelectRender(stats, all) {
+  const sel = document.getElementById("col-set");
+  sel.hidden = stats.length < 2 && !colSetSel;
+  const opts = [`<option value="">Alle Sets (${stats.length})</option>`,
+    ...stats.map((g) => `<option value="${esc(g.key)}"${g.key === colSetSel ? " selected" : ""}>${esc(g.label)} · ${fmtPrice(g.value)}</option>`)];
+  sel.innerHTML = opts.join("");
+  sel.value = colSetSel;
+}
+
 async function renderCollection() {
   const box = document.getElementById("col-list");
   let all;
@@ -2842,7 +2907,15 @@ async function renderCollection() {
   search.hidden = !all.length;
   const qs = search.value.trim();
   const colQ = qs ? parseQuery(qs) : null;
-  const entries = colQ ? all.filter((e) => archMatch(e, colQ)) : [...all];
+  const found = colQ ? all.filter((e) => archMatch(e, colQ)) : [...all];
+  // Set-Filter: Übersicht und Auswahl zeigen alle Sets der (gesuchten) Karten, der Rest nur das gewählte Set
+  const setStats = quickData ? colSetStats(found) : [];
+  if (colSetSel && !setStats.some((g) => g.key === colSetSel)) colSetSel = "";
+  const setSel = setStats.find((g) => g.key === colSetSel) ?? null;
+  const entries = setSel ? found.filter((e) => colSetOf(e).key === colSetSel) : found;
+  const filtered = Boolean(qs || setSel);
+  colSetSelectRender(setStats, all);
+  colSetsRender(setStats);
 
   // Werte: Ø 30 Tage heute × Anzahl; Gewinn nur für Karten mit Kaufpreis
   let total = 0, missing = 0, unsure = 0, own = 0, paid = 0, paidNow = 0, paidCount = 0, pieces = 0, pulled = 0, pulledEntries = 0, pulledValue = 0, boughtNow = 0;
@@ -2857,7 +2930,7 @@ async function renderCollection() {
       if (e.buy === 0) { pulled += q; pulledEntries++; pulledValue += now * q; } else boughtNow += now * q;
     }
   }
-  if (!qs && all.length) await colSnapshot(total, paidCount ? paid : null, pieces, all);
+  if (!filtered && all.length) await colSnapshot(total, paidCount ? paid : null, pieces, all);
   let hist = [];
   try { hist = await valAll(); } catch {}
   const today = quickData?.updated?.slice(0, 10);
@@ -2898,12 +2971,12 @@ async function renderCollection() {
   if (unranked.length) rankBox.innerHTML += `<div class="qwarn warn-dup">⚠ Nicht im Ranking, weil der Cardmarket-Preis unsicher ist: ${unranked.map((e) => `<button type="button" class="link-btn" data-col-jump="${e.id}">${esc(e.card.n)} (${esc(e.card.set)} Nr. ${esc(e.card.no)})</button>`).join(", ")}. Bei der Karte „Eigener Wert“ eintragen, dann erscheint sie hier.</div>`;
   const stand = quickData?.updated ? `Preise vom ${fmtDate(quickData.updated)}` : "";
   document.getElementById("col-meta").textContent = !all.length ? ""
-    : `${qs ? `${entries.length} von ${all.length} Einträgen` : `${pieces} Karte${pieces === 1 ? "" : "n"}`}${stand ? " · " + stand : ""}`;
+    : `${filtered ? `${entries.length} von ${all.length} Einträgen` : `${pieces} Karte${pieces === 1 ? "" : "n"}`}${stand ? " · " + stand : ""}`;
   const tot = document.getElementById("col-total");
   tot.hidden = !entries.length;
   const diff = paidNow - paid;
   tot.innerHTML = entries.length ? `
-    <div class="arch-total-main"><span>${qs ? "Wert der Treffer" : "Wert der Sammlung"} (Ø 30 Tage${own ? " / eigener Wert" : ""})</span><b>${fmtPrice(total)}</b></div>
+    <div class="arch-total-main"><span>${setSel ? `Wert: ${esc(setSel.label)}${qs ? " (Treffer)" : ""}` : qs ? "Wert der Treffer" : "Wert der Sammlung"} (Ø 30 Tage${own ? " / eigener Wert" : ""})</span><b>${fmtPrice(total)}</b></div>
     <div class="arch-total-side">
       <div><span>Bezahlt</span><b>${paidCount ? fmtPrice(paid) : "–"}</b></div>
       <div><span>Gewinn / Verlust</span>${paidCount ? `<b>${diff >= 0 ? "+" : "−"}${fmtPrice(Math.abs(diff))}</b> ${paid > 0 && !pulled ? chip(pct(paidNow, paid)) : ""}` : "<b>–</b>"}</div>
@@ -2919,13 +2992,13 @@ async function renderCollection() {
       paidCount && paidCount < entries.length ? `Gewinn nur für ${paidCount} von ${entries.length} Einträgen mit Kaufpreis.` : "",
     ].filter(Boolean).map((t) => `<p class="quick-hint">${t}</p>`).join("")}` : "";
   document.getElementById("col-csv").disabled = !all.length;
-  await colChart(qs);
+  await colChart(qs, setSel ? { label: setSel.label, entries } : null);
 
   if (!all.length) {
     box.innerHTML = '<div class="status">Noch keine Karten in deiner Sammlung. Im Archiv oder in der Schnellsuche bei einer Karte auf „+ Sammlung“ tippen.</div>';
     return;
   }
-  if (!entries.length) { box.innerHTML = '<div class="status">Keine Karte in der Sammlung passt zur Suche.</div>'; return; }
+  if (!entries.length) { box.innerHTML = `<div class="status">Keine Karte in der Sammlung passt zur Suche${setSel ? " in diesem Set" : ""}.</div>`; return; }
   colOrder = entries.map((e) => e.id);
   const more = entries.length - colLimit;
   box.innerHTML = entries.slice(0, colLimit).map((e) => {
@@ -2972,14 +3045,26 @@ async function renderCollection() {
 }
 
 // Wertverlauf als Linie (ein Punkt pro Preistag), mit Tooltip beim Antippen / Überfahren
-async function colChart(qs) {
+async function colChart(qs, part = null) {
   const el = document.getElementById("col-chart");
   let pts = [];
   try { pts = await valAll(); } catch {}
   if (qs || !pts.length) { el.hidden = true; return; }
+  if (part) {
+    // Nur dieses Set: je Preistag die gespeicherten Kartenpreise × Anzahl (eigener Wert, wo eingetragen)
+    pts = pts.map((h) => {
+      let v = 0, n = 0;
+      for (const e of part.entries) {
+        const p = e.own ?? h.p?.[colKey(e)];
+        if (p != null) { v += p * (e.qty || 1); n += e.qty || 1; }
+      }
+      return { d: h.d, v: Math.round(v * 100) / 100, n };
+    }).filter((x) => x.n > 0);
+    if (!pts.length) { el.hidden = true; return; }
+  }
   el.hidden = false;
   if (pts.length < 2) {
-    el.innerHTML = `<h3>Wertverlauf</h3><p class="quick-hint">Der Verlauf erscheint ab dem zweiten Preistag (ein Punkt pro Tag, sobald du die Sammlung öffnest).</p>`;
+    el.innerHTML = `<h3>Wertverlauf${part ? ` · ${esc(part.label)}` : ""}</h3><p class="quick-hint">Der Verlauf erscheint ab dem zweiten Preistag (ein Punkt pro Tag, sobald du die Sammlung öffnest).</p>`;
     return;
   }
   const W = 640, H = 180, L = 8, R = 8, T = 14, B = 24;
@@ -2993,7 +3078,7 @@ async function colChart(qs) {
   const path = pts.map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
   const dd = (d) => new Date(d).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
   const first = pts[0], last = pts.at(-1);
-  el.innerHTML = `<h3>Wertverlauf <small>${dd(first.d)} – ${dd(last.d)} · ${chip(pct(last.v, first.v)).replace("chip", "chip col-chip")}</small></h3>
+  el.innerHTML = `<h3>Wertverlauf${part ? ` · ${esc(part.label)}` : ""} <small>${dd(first.d)} – ${dd(last.d)} · ${chip(pct(last.v, first.v)).replace("chip", "chip col-chip")}</small></h3>
     <div class="col-plot">
       <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Wert der Sammlung von ${fmtPrice(first.v)} auf ${fmtPrice(last.v)}">
         <line class="col-base" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>
@@ -3188,6 +3273,17 @@ function colInit() {
     if (ev.target.closest("[data-col-del-no]")) { colDelAsk = null; return renderCollection(); }
     const del = ev.target.closest("[data-col-del]");
     if (del) { await colDel(Number(del.dataset.colDel)); colDelAsk = null; renderCollection(); }
+  });
+  const setPick = (key) => { colSetSel = key; colLimit = COL_PAGE; renderCollection(); };
+  document.getElementById("col-set").addEventListener("change", (ev) => setPick(ev.target.value));
+  document.getElementById("col-sets").addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-col-sets-all]")) { colSetsAll = !colSetsAll; return renderCollection(); }
+    const b = ev.target.closest("[data-col-set]");
+    if (b) setPick(b.dataset.colSet === colSetSel ? "" : b.dataset.colSet);
+  });
+  document.getElementById("col-sets").addEventListener("keydown", (ev) => {
+    const b = ev.target.closest("li[data-col-set]");
+    if (b && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); setPick(b.dataset.colSet === colSetSel ? "" : b.dataset.colSet); }
   });
   document.getElementById("col-rank").addEventListener("click", (ev) => {
     if (ev.target.closest("[data-col-rank-all]")) { colRankAll = !colRankAll; renderCollection(); }
