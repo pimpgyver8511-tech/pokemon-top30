@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T12:32:43.058Z",
- "seconds": 985,
+ "updated": "2026-12-25T12:16:53.910Z",
+ "seconds": 560,
  "sets": [
   "me06",
   "30th-c",
@@ -54,7 +54,7 @@
   "  TCGplayer: keine passende Gruppe für Evolution (2016-11-02)",
   "  TCGplayer ref-xy10: 4 Karten ohne Zuordnung, z. B. 43a Regirock EX | 54 Zygarde EX | 105a N | 111a Shauna",
   "XY trainer Kit (Suicune) (tk-xy-su): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22XY%20trainer%20Kit%20(Suicune)%22: HTTP 502",
+  "  pokemontcg.io: kein Set \"XY trainer Kit (Suicune)\" gefunden",
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Suicune) (2016-04-27)",
   "XY trainer Kit (Pikachu Libre) (tk-xy-p): keine Preise bei TCGdex – versuche pokemontcg.io",
   "  pokemontcg.io: kein Set \"XY trainer Kit (Pikachu Libre)\" gefunden",
@@ -96,7 +96,7 @@
   "  TCGplayer: keine passende Gruppe für EX Verborgene Mächte Icognito (2005-08-22)",
   "  TCGplayer: keine passende Gruppe für EX Deoxys (2005-02-01)",
   "Nintendo Black Star Promos (np): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  TCGplayer ref-ecard3: 15 Karten ohne Zuordnung, z. B. 129 Miracle Sphere α | 130 Miracle Sphere β | 131 Miracle Sphere γ | 133 Mystery Plate α | 134 Mystery Plate β | 135 Mystery Plate γ | H01 Alakazam | H02 Arcanine",
+  "  TCGplayer ref-ecard3: 16 Karten ohne Zuordnung, z. B. 129 Miracle Sphere α | 130 Miracle Sphere β | 131 Miracle Sphere γ | 133 Mystery Plate α | 134 Mystery Plate β | 135 Mystery Plate γ | H01 Alakazam | H02 Arcanine",
   "Gym Challenge (gym2): keine Preise bei TCGdex – versuche pokemontcg.io",
   "Gym Heroes (gym1): keine Preise bei TCGdex – versuche pokemontcg.io",
   "Miscellaneous Promos (miscp): keine Preise bei TCGdex – versuche pokemontcg.io",
