@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-30T12:57:14.623Z",
- "seconds": 1349,
+ "updated": "2026-12-31T13:17:06.043Z",
+ "seconds": 1723,
  "sets": [
   "me06",
   "30th-c",
@@ -39,9 +39,10 @@
  "warnings": [
   "30 Jahre: Klassische Sammlung (30th-c): 30 Karten ohne Bild bei TCGdex – Bilder von TCGplayer",
   "  TCGplayer ref-swsh11: 30 Karten ohne Zuordnung, z. B. TG01 Parasect | TG02 Roserade | TG03 Charizard | TG04 Chandelure | TG05 Pikachu | TG06 Gengar | TG07 Banette | TG08 Hisuian Arcanine",
-  "pokemontcg.io-Set cel25c übersprungen: https://api.pokemontcg.io/v2/cards?q=set.id%3Acel25c&page=1&pageSize=250&select=id,name,number,rarity,cardmarket,images,set: HTTP 500",
+  "Celebrations: Classic Collection (cel25c): 25 Karten bei pokemontcg.io, aber keine mit Cardmarket-Ø30. Beispiele: Charizard 4: null | Blastoise 2: null",
   "  TCGplayer: keine passende Gruppe für McDonald’s Kollektion 2021 (2021-02-09)",
   "Verborgenes Schicksal Glitzer-Tresor (sma): keine Preise bei TCGdex – versuche pokemontcg.io",
+  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/cards?q=set.id%3Asma&page=1&pageSize=250&select=id,number,cardmarket,images: HTTP 500",
   "  TCGplayer ref-sm10: 1 Karten ohne Zuordnung, z. B. 172 Fairy Charm Lightning",
   "  TCGplayer: keine passende Gruppe für Teams Sind Trumpf (2019-01-31)",
   "  TCGplayer ref-sm8: 11 Karten ohne Zuordnung, z. B. 19 Celebi ◇ | 144 Xerneas ◇ | 154 Ditto ◇ | 174 Fairy Charm Grass | 175 Fairy Charm Psychic | 176 Fairy Charm Fighting | 177 Fairy Charm Dragon | 178 Heat Factory ◇",
@@ -75,7 +76,7 @@
   "  pokemontcg.io: kein Set \"XY trainer Kit (Bisharp)\" gefunden",
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Bisharp) (2014-11-01)",
   "XY trainer Kit (Wigglytuff) (tk-xy-w): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io: kein Set \"XY trainer Kit (Wigglytuff)\" gefunden",
+  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22XY%20trainer%20Kit%20(Wigglytuff)%22: HTTP 500",
   "  TCGplayer: keine passende Gruppe für XY trainer Kit (Wigglytuff) (2014-11-01)",
   "  TCGplayer ref-xy3: 1 Karten ohne Zuordnung, z. B. 55a M Lucario EX",
   "  TCGplayer: keine passende Gruppe für Flammenmeer (2014-05-07)",
@@ -91,16 +92,17 @@
   "  TCGplayer ref-dp4: 4 Karten ohne Zuordnung, z. B. 29 Unown H | 56 Unown F | 57 Unown G | 91 Unown L",
   "  TCGplayer ref-dp2: 4 Karten ohne Zuordnung, z. B. 37 Unown I | 65 Unown E | 66 Unown M | 67 Unown T",
   "  TCGplayer ref-ex15: 2 Karten ohne Zuordnung, z. B. 100 Charizard ☆ δ | 101 Mew ☆ δ",
-  "  TCGplayer ref-ex13: 7 Karten ohne Zuordnung, z. B. 3 Deoxys δ | 4 Deoxys δ | 5 Deoxys δ | 6 Deoxys δ | 102 Gyarados ☆ δ | 103 Mewtwo Star | 104 Pikachu Star",
+  "  TCGplayer ref-ex13: 6 Karten ohne Zuordnung, z. B. 3 Deoxys δ | 4 Deoxys δ | 5 Deoxys δ | 6 Deoxys δ | 102 Gyarados ☆ δ | 104 Pikachu Star",
   "  TCGplayer ref-ex11: 2 Karten ohne Zuordnung, z. B. 111 Groudon Star | 112 Kyogre Star",
   "  TCGplayer: keine passende Gruppe für EX Verborgene Mächte Icognito (2005-08-22)",
   "  TCGplayer: keine passende Gruppe für EX Deoxys (2005-02-01)",
   "Nintendo Black Star Promos (np): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  TCGplayer ref-ecard3: 14 Karten ohne Zuordnung, z. B. 129 Miracle Sphere α | 130 Miracle Sphere β | 131 Miracle Sphere γ | 133 Mystery Plate α | 134 Mystery Plate β | 135 Mystery Plate γ | H01 Alakazam | H02 Arcanine",
+  "  TCGplayer ref-ecard3: 13 Karten ohne Zuordnung, z. B. 129 Miracle Sphere α | 130 Miracle Sphere β | 131 Miracle Sphere γ | 133 Mystery Plate α | 134 Mystery Plate β | 135 Mystery Plate γ | H01 Alakazam | H02 Arcanine",
   "Gym Challenge (gym2): keine Preise bei TCGdex – versuche pokemontcg.io",
   "Gym Heroes (gym1): keine Preise bei TCGdex – versuche pokemontcg.io",
+  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/cards?q=set.id%3Agym1&page=1&pageSize=250&select=id,number,cardmarket,images: HTTP 500",
   "Miscellaneous Promos (miscp): keine Preise bei TCGdex – versuche pokemontcg.io",
-  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22Miscellaneous%20Promos%22: HTTP 500",
+  "  pokemontcg.io nicht erreichbar: https://api.pokemontcg.io/v2/sets?q=name%3A%22Miscellaneous%20Promos%22: HTTP 502",
   "  TCGplayer: keine passende Gruppe für Miscellaneous Promos (1996-01-01)"
  ]
 }
